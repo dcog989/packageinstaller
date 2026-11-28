@@ -156,15 +156,13 @@ ApplicationWindow {
         }
     }
 
+    // Typing works right away, whatever the startup page.
     Component.onCompleted: {
         if (Backend.hasStartupFile)
             show("appimage")
-        else {
+        else
             show(Look.prefs.startupPage)
-            // Typing works right away unless the startup page has no search.
-            if (root.searchable(Look.prefs.startupPage))
-                search.forceActiveFocus()
-        }
+        search.forceActiveFocus()
     }
 
     width: 1220
