@@ -9,7 +9,6 @@
 #include <unordered_map>
 
 #include <QCoreApplication>
-#include <QDateTime>
 
 using namespace Qt::StringLiterals;
 
@@ -21,11 +20,6 @@ auto Package::source() const -> QString {
 }
 
 namespace {
-
-/// pacman records an absent date as 0; QML then formats an invalid QDateTime as an empty string.
-auto toDateTime(std::int64_t seconds) -> QDateTime {
-    return seconds > 0 ? QDateTime::fromSecsSinceEpoch(seconds) : QDateTime{};
-}
 
 class Texts final {
  public:
@@ -62,7 +56,7 @@ auto toPackage(const pi::alpm::PackageView& pkg, Texts& texts) -> Package {
     p.depends          = texts(pkg.depends);
     p.installSize      = pkg.install_size;
     p.downloadSize     = pkg.download_size;
-    p.buildDate        = toDateTime(pkg.build_date);
+    p.buildDate        = pkg.build_date;
     p.installDate      = pkg.install_date;
     p.upgradable       = pkg.upgradable;
     p.ignored          = pkg.ignored;
